@@ -1,0 +1,14 @@
+{
+  "name": "@techpackhq/garment-pom-grading-spec",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Open garment Points of Measure (POM A-H) specification, knit/woven tolerance bands, XS-XXL grading calculator, and zero-dependency Node.js validator.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "exports": { ".": "./src/index.mjs" },
+  "bin": { "pom-spec": "./src/cli.mjs" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node ./src/cli.mjs validate-bundle ./spec/garment-pom-spec.json"
+  }
+}

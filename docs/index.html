@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garment POM &amp; Grading Reference | TechPack HQ</title>
+<meta name="description" content="Compare XS-XXL garment measurements, grade a custom size run and check a fit sample against knit or woven factory tolerances.">
+<style>
+:root {
+  --paper:#f8f7f3; --white:#ffffff; --rule:#dfddd5; --ink:#171614; --slate:#525049;
+  --red:#a8361b; --wash:#fbefe9; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main,header,footer {width:min(1280px,94%);margin:auto}
+a {color:inherit;text-underline-offset:4px;text-decoration-color:#b9b5aa}
+a:hover {color:var(--red);text-decoration-color:currentColor}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.12;letter-spacing:-.035em}
+h1 {font-size:clamp(34px,4vw,58px);letter-spacing:-.054em}
+h2 {font-size:clamp(24px,2.3vw,33px)}
+h3 {font-size:21px}
+p,figcaption {color:var(--slate)}
+svg {display:block;flex:none}
+button,input,select {color:inherit;font:inherit;background:var(--white);border:1px solid var(--rule);border-radius:5px;max-width:100%;min-width:0}
+button,select {cursor:pointer}
+button,.action {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+button:hover,select:hover,input:hover {border-color:var(--slate)}
+button[aria-pressed="true"],.action {color:white;background:var(--ink);border-color:var(--ink)}
+.action:hover {background:var(--red);border-color:var(--red);color:white}
+:focus-visible {outline:3px solid var(--red);outline-offset:3px}
+.line,.group,nav,.brand,.heading,.meta {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.line {justify-content:space-between}
+header {padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand {font-size:21px;letter-spacing:-.055em;font-weight:800;gap:9px;text-decoration:none}
+.brand svg {color:var(--red)}
+nav {font-size:14px;gap:clamp(14px,2.1vw,32px);font-weight:550}
+nav a {text-decoration:none}
+nav a:last-child {border-left:1px solid var(--rule);padding-left:20px}
+.intro {margin:38px 0 28px}
+.eyebrow,.meta,.tag,.serial,.subhead,.unit-label,.status {font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.eyebrow,.serial,.tag {color:var(--red)}
+.eyebrow {display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.eyebrow:before {content:"";width:32px;height:2px;background:currentColor}
+.intro p {margin-top:12px;font-size:16px}
+.jump {display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:17px;font-size:14px;font-weight:600}
+.controls {padding:18px 0;border-top:1px solid var(--rule)}
+.group {gap:6px}
+.group span {color:var(--slate);font-size:13px;margin-right:6px;font-weight:600}
+#category {margin-bottom:16px}
+#category button svg {width:24px;height:24px}
+#category button {padding:9px 15px}
+.switch button {padding:7px 12px;font-size:13px}
+.switch [aria-pressed="true"] {background:var(--wash);color:var(--red);border-color:var(--red)}
+.sheet,.panel {background:var(--white);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.sheet + .sheet {margin-top:24px}
+.sheet-head {padding:19px 22px;border-bottom:1px solid var(--rule)}
+.heading {gap:12px}
+.serial {border:1px solid #dfb3a7;border-radius:4px;padding:4px 7px;font-size:11px}
+.meta {color:var(--slate);font-size:11px;letter-spacing:.035em;gap:10px}
+.meta span+span {border-left:1px solid var(--rule);padding-left:10px}
+.sheet-body {display:grid;grid-template-columns:26% minmax(0,1fr)}
+figure {border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.drawing {
+  display:grid;place-items:center;flex:1;position:relative;min-height:222px;
+  background-image:linear-gradient(#8881 1px,transparent 1px),linear-gradient(90deg,#8881 1px,transparent 1px);
+  background-position:center;background-size:18px 18px;background-color:#fbfaf7
+}
+.drawing>svg {width:100%;height:248px}
+.drawing .view {position:absolute;top:10px;left:12px;color:var(--slate);font:11px var(--mono);text-transform:uppercase}
+figcaption {font-size:13px;line-height:1.55;border-top:1px solid var(--rule);padding:15px 19px;min-height:154px}
+figcaption b {display:block;color:var(--ink);margin-bottom:4px}
+.load {margin-top:9px;color:var(--red);font-weight:650;display:inline-block}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td {padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--rule)}
+th {font-weight:600}
+thead th,.subhead {background:#f5f4ef;color:var(--slate);font:600 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+tbody tr:last-child>* {border-bottom:none}
+.chart {height:100%;table-layout:fixed}
+.chart th,.chart td {text-align:center;padding:9px 3px}
+.chart th:first-child {text-align:left;width:34%;padding-left:16px}
+.chart td,.numeric {font:14px var(--mono);white-space:nowrap}
+.chart tr>*:nth-child(4) {background:#fbf5f0;font-weight:700;color:var(--red)}
+.chart tr>*:nth-child(8) {border-left:1px solid var(--rule)}
+.chart button {border:none;background:none;color:inherit;padding:0;text-align:left;white-space:normal;line-height:1.3;justify-content:start;font-weight:500;width:100%;gap:10px}
+.chart button span {font:600 12px var(--mono);border:1px solid var(--rule);border-radius:4px;display:grid;place-items:center;min-width:24px;height:24px;background:white}
+.chart button:hover,.chart button[aria-pressed="true"] {color:var(--red)}
+.chart button[aria-pressed="true"] span {background:var(--red);border-color:var(--red);color:white}
+.chart tr.active>* {background:var(--wash)}
+.sheet-foot {padding:12px 20px;color:var(--slate);font-size:13px;border-top:1px solid var(--rule)}
+.sheet-foot b {color:var(--ink)}
+.section {margin-top:52px;scroll-margin-top:16px}
+.section>p {margin:9px 0 19px}
+.tag {margin-bottom:8px}
+.calc {display:grid;grid-template-columns:40% minmax(0,1fr)}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:24px;border-right:1px solid var(--rule)}
+.wide {grid-column:1/-1}
+label {display:block;min-width:0;font-weight:600;font-size:13px}
+input,select {margin-top:6px;padding:10px;width:100%;font-weight:400;font-size:15px}
+input {font:16px/1.4 var(--mono)}
+input[aria-invalid="true"] {border-color:var(--red)}
+.tip {font-size:13px}
+.results {padding:25px;min-width:0}
+.strip {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:16px 0 26px}
+.strip div {border:1px solid var(--rule);padding:12px 2px;text-align:center;font:14px/1.9 var(--mono);margin-right:-1px}
+.strip .current {color:var(--red);background:var(--wash);border-color:currentColor;z-index:1}
+.strip b,.strip small {display:block}
+.strip small {font-size:12px;color:var(--slate)}
+.verdict {border-top:1px solid var(--rule);padding-top:20px}
+.status {padding:5px 12px;border-radius:4px;background:var(--paper);color:var(--slate)}
+.status.pass {color:#255336;background:#e8f3e9}
+.status.fail {color:var(--red);background:var(--wash)}
+#delta {font:600 clamp(20px,2vw,28px) var(--mono);margin:15px 0 8px;overflow-wrap:anywhere}
+#range {font:14px/1.6 var(--mono)}
+#alerts {color:var(--red);font-size:14px;margin-top:15px}
+#alerts:empty {margin:0}
+.matrix th:nth-child(2),.matrix th:nth-child(3),.matrix .numeric {text-align:center}
+.matrix td:last-child {color:var(--slate);font-size:13px}
+footer {padding:25px 0 35px;margin-top:48px;border-top:1px solid var(--rule);font-size:14px}
+footer p {margin-bottom:14px}
+@media screen and (max-width:1120px) {
+  .sheet-body {grid-template-columns:24% minmax(0,1fr)}
+  .chart td,.chart button {font-size:13px}
+  .chart th:first-child {padding-left:10px;width:31%}
+  .sheet-head {gap:9px}
+  .fields,.results {padding:18px}
+  .calc {grid-template-columns:42% minmax(0,1fr)}
+  .strip div {font-size:13px}
+}
+@media screen and (max-width:960px) {
+  .sheet-body,.calc {display:block}
+  figure {display:grid;grid-template-columns:36% 1fr;border-right:0;border-bottom:1px solid var(--rule)}
+  figcaption {border-top:none;min-height:0}
+  .drawing {min-height:0}
+  .drawing>svg {height:180px}
+  .chart th,.chart td {padding-block:10px}
+  .fields {border:0;border-bottom:1px solid var(--rule)}
+  .sheet-head {align-items:start;flex-direction:column}
+  .strip div {font-size:15px}
+  .intro {margin:26px 0}
+  .matrix th,.matrix td {padding:10px}
+}
+@media screen and (max-width:760px) {
+  main,header,footer {width:92%}
+  nav {gap:9px 14px;font-size:13px}
+  nav a:last-child {padding:0;border:0}
+  .intro p {font-size:15px}
+  .controls .line {gap:12px}
+  #category {gap:5px}
+  #category button {font-size:13px;padding:8px 10px}
+  #category button svg {width:18px;height:18px}
+  .group span {width:100%;margin:0}
+  .sheet-head {padding:15px}
+  .heading {gap:7px;align-items:start}
+  h3 {font-size:19px}
+  .meta {font-size:10px;gap:6px}
+  .meta span+span {padding-left:6px}
+  .chart,.chart tbody,.matrix,.matrix tbody,.stitches,.stitches tbody {display:block}
+  .chart thead,.matrix thead,.stitches thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .chart tr {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 7px;border-bottom:1px solid var(--rule)}
+  .chart tr.active {background:var(--wash)}
+  .chart th:first-child {grid-column:1/-1;padding:0 3px 7px;width:auto}
+  .chart th,.chart td {border:0;padding:2px 0}
+  .chart td {font-size:clamp(10px,2.6vw,14px);letter-spacing:-.04em}
+  .chart td:before,.matrix td:before,.stitches td:before {content:attr(data-label);display:block;font:600 10px/1.8 var(--mono);text-transform:uppercase;color:var(--slate)}
+  .chart tr:last-child,.matrix tr:last-child,.stitches tr:last-child {border-bottom:0}
+  .matrix tr,.stitches tr {display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1px solid var(--rule);padding:14px}
+  .matrix th,.matrix td,.stitches th,.stitches td {padding:0;border:none}
+  .matrix th,.matrix td:last-child,.stitches td:last-child {grid-column:1/-1}
+  .matrix .numeric {text-align:left}
+  .strip {grid-template-columns:repeat(3,1fr)}
+  .strip div {margin-bottom:-1px;padding:6px}
+  .fields {gap:10px}
+  .sheet-foot {padding:12px 14px}
+  .section {margin-top:36px}
+}
+@media screen and (max-width:540px) {
+  header {padding:12px 0;gap:8px!important}
+  .brand {font-size:19px}
+  .intro {margin:18px 0;gap:12px}
+  .eyebrow {display:none}
+  h1 {font-size:clamp(25px,7.7vw,36px)}
+  .intro p {font-size:14px;margin-top:7px}
+  .jump {font-size:13px;gap:5px 14px;margin-top:10px}
+  .intro .action {font-size:13px;padding:8px 12px}
+  .controls {padding:12px 0}
+  .controls .line {gap:8px}
+  .group span {width:auto;font-size:12px;margin-right:1px}
+  #category {margin-bottom:10px}
+  #category button {font-size:12px;gap:5px;padding:9px}
+  #category button svg {width:16px;height:16px}
+  figure {display:block}
+  .drawing>svg {height:195px}
+  .drawing {border-bottom:1px solid var(--rule)}
+  .sheet-head .meta {line-height:1.6}
+  .switch button {padding:8px 9px;font-size:12px}
+  .fields,.results {padding:14px}
+  label {font-size:12px}
+  select {font-size:14px;padding-inline:5px}
+  .chart tr {grid-template-columns:repeat(6,minmax(0,1fr));row-gap:4px}
+  .chart td {font-size:12px}
+  .chart tr>*:nth-child(n+8) {grid-column:span 3;border:0;text-align:left;padding:3px 4px 0}
+  .chart tr>*:nth-child(n+8):before {display:inline;margin-right:7px}
+}
+@media print {
+  @page {margin:10mm}
+  body {background:white;color:black;font-size:9pt}
+  header,main,footer {width:100%}
+  header {padding:0 0 5pt}
+  nav,.intro .action,.jump,.controls,#calculator,.load,.eyebrow,.view {display:none}
+  h1 {font-size:20pt} h2 {font-size:15pt} h3 {font-size:11pt}
+  .brand {font-size:13pt}
+  .intro,.section,footer {margin:10pt 0 0;padding:0}
+  .intro p,.section>p,footer p {font-size:9pt;margin:4pt 0 7pt}
+  .sheet,.panel {border-radius:0;break-inside:avoid;overflow:visible}
+  .sheet+.sheet {margin-top:10pt}
+  .sheet:nth-child(2n+3),#tolerances {break-before:page}
+  .sheet-body {display:block}
+  .sheet-head,.sheet-foot {padding:5pt;gap:3pt;font-size:8pt}
+  .meta,.serial {font-size:7pt}
+  figure {display:none}
+  .chart th,.chart td,.chart button,.chart button span,th,td,.matrix td:last-child,.numeric {font-size:8pt}
+  th,td {padding:5pt}
+  .chart th,.chart td {padding:3pt 0}
+  .chart th:first-child {padding-left:4pt}
+  .chart button {gap:4pt}
+  .chart button span {background:none!important;color:black!important;min-width:12pt;height:12pt}
+  .chart tr>* {color:black!important;background:none!important}
+  .sheet-head .line {gap:5pt}
+  .chart button[aria-pressed] {color:black}
+  a {text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="line">
+  <a class="brand" href="https://techpackhq.com/" aria-label="TechPack HQ home and AI Tech Pack Generator">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="M2 8 16 2l14 6-14 6zM2 15l14 6 14-6M2 22l14 6 14-6"/>
+    </svg>TechPack HQ
+  </a>
+  <nav aria-label="Resources">
+    <a href="https://techpackhq.com/">Spec Workbench</a>
+    <a href="https://techpackhq.com/tech-pack-template">Free Template</a>
+    <a href="https://techpackhq.com/clothing-tech-pack">Factory Guide</a>
+    <a href="https://techpackhq.com/tech-pack-example">Examples</a>
+    <a href="https://github.com/techpackhq/garment-pom-grading-spec">GitHub &#8599;</a>
+  </nav>
+</header>
+<main>
+  <div class="intro line">
+    <div>
+      <div class="eyebrow">Apparel engineering &nbsp; / &nbsp; Reference 1.0.0</div>
+      <h1>Garment POM &amp; grading</h1>
+      <p>Select a point of measure (POM) to see where to place the tape. All widths are measured flat.</p>
+      <div class="jump"><a href="#calculator">Grading &amp; QC calculator</a><a href="#tolerances">Tolerance matrix</a><a href="#stitches">Stitch reference</a></div>
+    </div>
+    <button class="action" id="print">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17 11.5h2"/></svg>
+      Print Reference Sheet
+    </button>
+  </div>
+  <noscript>Enable JavaScript to load the embedded size charts and sample calculator.</noscript>
+  <section aria-label="POM and XS-XXL graded spec sheet">
+    <div class="controls">
+      <div id="category" class="group" role="group" aria-label="Garment"></div>
+      <div class="line">
+        <div id="fit" class="group switch" role="group" aria-label="Fit block"><span>Fit block</span></div>
+        <div id="unit" class="group switch" role="group" aria-label="Sheet units"><span>Units</span></div>
+      </div>
+    </div>
+    <div id="sheets"></div>
+  </section>
+  <section id="calculator" class="section">
+    <div class="tag">Sample inspection</div>
+    <div class="line">
+      <h2>Grading &amp; QC calculator</h2>
+      <div id="calcUnit" class="group switch" role="group" aria-label="Calculator units"></div>
+    </div>
+    <p>Load a measurement or enter your own. Type a decimal, a fraction such as 22 1/2, or a value with in or cm.</p>
+    <div class="panel calc">
+      <div class="fields">
+        <label class="wide">Measurement preset<select id="preset"></select></label>
+        <label>Fabric class<select id="fabric"><option value="knit">Knit</option><option value="woven">Woven</option></select></label>
+        <label>POM zone<select id="zone"></select></label>
+        <label>Base M <span class="u"></span><input id="base" autocomplete="off"></label>
+        <label>Grade increment <span class="u"></span><input id="grade" autocomplete="off"></label>
+        <label>Tolerance &plusmn; <span class="u"></span><input id="tol" autocomplete="off"></label>
+        <label>Target size<select id="size"></select></label>
+        <label class="wide">Measured sample value <span class="u"></span><input id="actual" autocomplete="off" aria-describedby="inputNote"></label>
+        <p class="tip wide" id="inputNote">Presets use exact inch targets. Displayed centimeters are rounded. QC compares the unrounded measurements.</p>
+      </div>
+      <div class="results" aria-live="polite">
+        <div class="line"><strong>Graded size run</strong><span class="unit-label">Inches / cm</span></div>
+        <div id="strip" class="strip"></div>
+        <div class="verdict">
+          <div class="line"><strong id="inspection">Sample check</strong><span class="status" id="status"></span></div>
+          <div id="delta"></div><p id="range"></p>
+          <div id="alerts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tolerances" class="section">
+    <div class="tag">Quality control</div>
+    <h2>Knit vs. woven factory tolerance matrix</h2>
+    <p>Each pair gives the default and maximum allowable deviation on either side of the target. Use the POM tolerance when specified.</p>
+    <div class="panel">
+      <table class="matrix" aria-label="Default and maximum tolerances by fabric">
+        <thead><tr><th>Zone</th><th>Knit &plusmn; <span class="matrixUnit"></span><br>Default / Max</th><th>Woven &plusmn; <span class="matrixUnit"></span><br>Default / Max</th><th>Inspection notes</th></tr></thead>
+        <tbody id="bands"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="stitches" class="section">
+    <div class="tag">Construction</div>
+    <h2>ISO 4915 / ASTM D6193 stitch quick reference</h2>
+    <p>Use the proposed stitches per inch (SPI) as a starting point. Confirm density, seam stretch and appearance on the actual fabric.</p>
+    <div class="panel">
+      <table class="stitches" aria-label="Stitch types and proposed stitch density">
+        <thead><tr><th>Type</th><th>Stitch</th><th>SPI</th><th>Operation</th></tr></thead>
+        <tbody id="seams"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>Factory RFQ baselines.</strong> Verify all specs and tolerances on a physical fit sample before bulk production. Agree on wash conditions and measurement methods with the factory.</p>
+  <div class="line"><span>&copy; 2026 <a href="https://techpackhq.com/">TechPack HQ</a> &nbsp; / &nbsp; MIT License</span><a href="mailto:contact@techpackhq.com">contact@techpackhq.com</a></div>
+</footer>
+<script type="application/json" id="reference-data">
+{"schemaVersion":"1.0.0","updatedAt":"2026-12-28","notice":"These specs and tolerances are factory RFQ baselines. Verify them on a physical fit sample before bulk production.","sizes":["XS","S","M","L","XL","XXL"],"baseSize":"M","units":{"imperialGridInches":0.125,"cmPerInch":2.54,"metricDecimals":1},"toleranceBands":{"knit":{"major_body":{"zoneLabel":"Major body widths","defaultTolIn":0.5,"maxTolIn":0.75,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.9,"qcNote":"Smooth the chest and hem without pulling across the grain."},"length":{"zoneLabel":"Body length","defaultTolIn":0.5,"maxTolIn":0.75,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.9,"qcNote":"Let the garment relax flat. Exclude the neck rib at the high point shoulder."},"sleeve":{"zoneLabel":"Sleeve length","defaultTolIn":0.5,"maxTolIn":0.625,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.6,"qcNote":"Support the sleeve and lay the cuff flat without stretching it."},"shoulder":{"zoneLabel":"Shoulder width","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Align shoulder seams and keep the back neck relaxed."},"opening_minor":{"zoneLabel":"Small openings","defaultTolIn":0.25,"maxTolIn":0.375,"minTolIn":0.0625,"defaultTolCm":0.6,"maxTolCm":1,"qcNote":"Let the binding recover before measuring between finished edges."},"rib_trim":{"zoneLabel":"Rib and trim","defaultTolIn":0.125,"maxTolIn":0.25,"minTolIn":0.0625,"defaultTolCm":0.3,"maxTolCm":0.6,"qcNote":"Check the relaxed rib after recovery. Exclude seam allowances."},"waist_hip":{"zoneLabel":"Waist and hip","defaultTolIn":0.5,"maxTolIn":0.75,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.9,"qcNote":"Allow elastic to recover and record the relaxed width."},"rise_crotch":{"zoneLabel":"Rise and crotch","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Follow the rise seam with a flexible tape. Keep the gusset relaxed."},"inseam":{"zoneLabel":"Inseam","defaultTolIn":0.5,"maxTolIn":0.75,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.9,"qcNote":"Support both legs and check for torque before measuring each inseam."}},"woven":{"major_body":{"zoneLabel":"Major body widths","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Button the front and square the side seams before measuring."},"length":{"zoneLabel":"Body length","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Square the placket and measure parallel to center front."},"sleeve":{"zoneLabel":"Sleeve length","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Close the cuff and flatten the sleeve along its outside edge."},"shoulder":{"zoneLabel":"Shoulder width","defaultTolIn":0.25,"maxTolIn":0.375,"minTolIn":0.0625,"defaultTolCm":0.6,"maxTolCm":1,"qcNote":"Measure straight across the back between armhole seam intersections."},"opening_minor":{"zoneLabel":"Small openings","defaultTolIn":0.125,"maxTolIn":0.25,"minTolIn":0.0625,"defaultTolCm":0.3,"maxTolCm":0.6,"qcNote":"Close any fasteners and flatten the opening without forcing the fold."},"rib_trim":{"zoneLabel":"Rib and trim","defaultTolIn":0.125,"maxTolIn":0.25,"minTolIn":0.0625,"defaultTolCm":0.3,"maxTolCm":0.6,"qcNote":"Check finished trim depth at both ends and at the midpoint."},"waist_hip":{"zoneLabel":"Waist and hip","defaultTolIn":0.375,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1,"maxTolCm":1.3,"qcNote":"Close the fly and align the waistband edges. Check the hip at the specified drop."},"rise_crotch":{"zoneLabel":"Rise and crotch","defaultTolIn":0.25,"maxTolIn":0.375,"minTolIn":0.0625,"defaultTolCm":0.6,"maxTolCm":1,"qcNote":"Nest the crotch seams and follow the curve to the top of the waistband."},"inseam":{"zoneLabel":"Inseam","defaultTolIn":0.5,"maxTolIn":0.5,"minTolIn":0.0625,"defaultTolCm":1.3,"maxTolCm":1.3,"qcNote":"Follow each inside leg seam from the crotch junction to the finished hem."}}},"stitchReference":"ISO 4915 / ASTM D6193. SPI ranges are proposed factory settings. Confirm stitch density on a sewn sample.","stitchStandards":[{"code":"ISO 406","name":"2-needle coverstitch","spi":"14-16","application":"Knit sleeve and bottom hems"},{"code":"ISO 514","name":"4-thread overlock","spi":"12-14","application":"Knit side seams and neck rib attachment"},{"code":"ISO 301","name":"Lockstitch","spi":"9-11","application":"Woven panels and pocket topstitching"},{"code":"ISO 401","name":"Double-needle chainstitch (401 x 2)","spi":"9-11","application":"Denim and woven flat-felled seams, two parallel rows"}],"fitShifts":{"regular":{"chest":0,"length":0,"sleeve":0,"shoulder":0,"hem":0,"waist":0,"hip":0,"thigh":0,"knee":0},"oversized":{"chest":2,"length":1,"sleeve":0.5,"shoulder":1.5,"hem":2,"waist":1,"hip":1.5,"thigh":0.75,"knee":0.5},"slim":{"chest":-1.5,"length":-0.5,"sleeve":-0.25,"shoulder":-1,"hem":-1.5,"waist":-0.5,"hip":-1,"thigh":-0.5,"knee":-0.375}},"garments":[{"id":"tee","name":"Boxy Heavyweight T-Shirt","styleCode":"TP-TS-280","fabricClass":"knit","defaultFabric":"280 GSM 100% combed cotton jersey","defaultSeamSpec":"ISO 514 at side seams and neck rib. ISO 406 at sleeve and bottom hems.","washCondition":"Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.","poms":[{"code":"A","name":"Chest width, 1\" below armhole","key":"chest","zone":"major_body","view":"front","measureMethod":"Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.","baseMIn":22.5,"gradeIn":1,"tolIn":0.5,"baseMCm":57.2,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":20.5,"S":21.5,"M":22.5,"L":23.5,"XL":24.5,"XXL":25.5},"gradedCm":{"XS":52.1,"S":54.6,"M":57.2,"L":59.7,"XL":62.2,"XXL":64.8}},{"code":"B","name":"Body length from HPS","key":"length","zone":"length","view":"front","measureMethod":"Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.","baseMIn":27.5,"gradeIn":1,"tolIn":0.5,"baseMCm":69.9,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":25.5,"S":26.5,"M":27.5,"L":28.5,"XL":29.5,"XXL":30.5},"gradedCm":{"XS":64.8,"S":67.3,"M":69.9,"L":72.4,"XL":74.9,"XXL":77.5}},{"code":"C","name":"Sleeve length from shoulder point","key":"sleeve","zone":"sleeve","view":"front","measureMethod":"Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.","baseMIn":9,"gradeIn":0.375,"tolIn":0.375,"baseMCm":22.9,"gradeCm":1,"tolCm":1,"gradedIn":{"XS":8.25,"S":8.625,"M":9,"L":9.375,"XL":9.75,"XXL":10.125},"gradedCm":{"XS":21,"S":21.9,"M":22.9,"L":23.8,"XL":24.8,"XXL":25.7}},{"code":"D","name":"Sleeve opening width, flat","key":"sleeveOpening","zone":"opening_minor","view":"front","measureMethod":"Flatten the sleeve hem and measure straight across the opening from fold to fold.","baseMIn":7.75,"gradeIn":0.375,"tolIn":0.25,"baseMCm":19.7,"gradeCm":1,"tolCm":0.6,"gradedIn":{"XS":7,"S":7.375,"M":7.75,"L":8.125,"XL":8.5,"XXL":8.875},"gradedCm":{"XS":17.8,"S":18.7,"M":19.7,"L":20.6,"XL":21.6,"XXL":22.5}},{"code":"E","name":"Shoulder width, point to point","key":"shoulder","zone":"shoulder","view":"back","measureMethod":"Measure straight across the back between the left and right shoulder and armhole seam intersections.","baseMIn":21.5,"gradeIn":1,"tolIn":0.375,"baseMCm":54.6,"gradeCm":2.5,"tolCm":1,"gradedIn":{"XS":19.5,"S":20.5,"M":21.5,"L":22.5,"XL":23.5,"XXL":24.5},"gradedCm":{"XS":49.5,"S":52.1,"M":54.6,"L":57.2,"XL":59.7,"XXL":62.2}},{"code":"F","name":"Neck width, seam to seam","key":"neck","zone":"opening_minor","view":"front","measureMethod":"Measure straight between the neck seam intersections at the shoulders. Exclude the rib width.","baseMIn":7.5,"gradeIn":0.25,"tolIn":0.25,"baseMCm":19.1,"gradeCm":0.6,"tolCm":0.6,"gradedIn":{"XS":7,"S":7.25,"M":7.5,"L":7.75,"XL":8,"XXL":8.25},"gradedCm":{"XS":17.8,"S":18.4,"M":19.1,"L":19.7,"XL":20.3,"XXL":21}},{"code":"G","name":"Front neck drop from HPS","key":"neckDrop","zone":"opening_minor","view":"front","measureMethod":"Bridge the high shoulder points with a straightedge. Measure down to the center front neck seam, excluding the rib.","baseMIn":3.75,"gradeIn":0.125,"tolIn":0.125,"baseMCm":9.5,"gradeCm":0.3,"tolCm":0.3,"gradedIn":{"XS":3.5,"S":3.625,"M":3.75,"L":3.875,"XL":4,"XXL":4.125},"gradedCm":{"XS":8.9,"S":9.2,"M":9.5,"L":9.8,"XL":10.2,"XXL":10.5}},{"code":"H","name":"Hem width, flat","key":"hem","zone":"major_body","view":"front","measureMethod":"Measure straight across the bottom edge from side seam to side seam. Keep the hem flat.","baseMIn":22.5,"gradeIn":1,"tolIn":0.5,"baseMCm":57.2,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":20.5,"S":21.5,"M":22.5,"L":23.5,"XL":24.5,"XXL":25.5},"gradedCm":{"XS":52.1,"S":54.6,"M":57.2,"L":59.7,"XL":62.2,"XXL":64.8}}]},{"id":"hoodie","name":"Heavyweight Pullover Hoodie","styleCode":"TP-HD-480","fabricClass":"knit","defaultFabric":"480 GSM 80/20 cotton/poly brushed fleece","defaultSeamSpec":"ISO 514 at side seams and rib joins. ISO 406 at the hood opening.","washCondition":"Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.","poms":[{"code":"A","name":"Chest width, 1\" below armhole","key":"chest","zone":"major_body","view":"front","measureMethod":"Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.","baseMIn":23.5,"gradeIn":1,"tolIn":0.5,"baseMCm":59.7,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":21.5,"S":22.5,"M":23.5,"L":24.5,"XL":25.5,"XXL":26.5},"gradedCm":{"XS":54.6,"S":57.2,"M":59.7,"L":62.2,"XL":64.8,"XXL":67.3}},{"code":"B","name":"Body length from HPS","key":"length","zone":"length","view":"front","measureMethod":"Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.","baseMIn":28,"gradeIn":1,"tolIn":0.5,"baseMCm":71.1,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":26,"S":27,"M":28,"L":29,"XL":30,"XXL":31},"gradedCm":{"XS":66,"S":68.6,"M":71.1,"L":73.7,"XL":76.2,"XXL":78.7}},{"code":"C","name":"Sleeve length from shoulder point","key":"sleeve","zone":"sleeve","view":"front","measureMethod":"Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.","baseMIn":23.5,"gradeIn":0.5,"tolIn":0.5,"baseMCm":59.7,"gradeCm":1.3,"tolCm":1.3,"gradedIn":{"XS":22.5,"S":23,"M":23.5,"L":24,"XL":24.5,"XXL":25},"gradedCm":{"XS":57.2,"S":58.4,"M":59.7,"L":61,"XL":62.2,"XXL":63.5}},{"code":"D","name":"Hem width, relaxed","key":"hem","zone":"major_body","view":"front","measureMethod":"Let the rib recover. Measure straight across the bottom edge from side to side without tension.","baseMIn":20.5,"gradeIn":1,"tolIn":0.5,"baseMCm":52.1,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":18.5,"S":19.5,"M":20.5,"L":21.5,"XL":22.5,"XXL":23.5},"gradedCm":{"XS":47,"S":49.5,"M":52.1,"L":54.6,"XL":57.2,"XXL":59.7}},{"code":"E","name":"Shoulder width, point to point","key":"shoulder","zone":"shoulder","view":"back","measureMethod":"Measure straight across the back between the left and right shoulder and armhole seam intersections.","baseMIn":23,"gradeIn":1,"tolIn":0.375,"baseMCm":58.4,"gradeCm":2.5,"tolCm":1,"gradedIn":{"XS":21,"S":22,"M":23,"L":24,"XL":25,"XXL":26},"gradedCm":{"XS":53.3,"S":55.9,"M":58.4,"L":61,"XL":63.5,"XXL":66}},{"code":"F","name":"Hood height from neck seam","key":"hood","zone":"opening_minor","view":"back","measureMethod":"Fold the hood at center back and lay it flat. Measure straight from the center back neck seam to the crown.","baseMIn":14,"gradeIn":0.25,"tolIn":0.25,"baseMCm":35.6,"gradeCm":0.6,"tolCm":0.6,"gradedIn":{"XS":13.5,"S":13.75,"M":14,"L":14.25,"XL":14.5,"XXL":14.75},"gradedCm":{"XS":34.3,"S":34.9,"M":35.6,"L":36.2,"XL":36.8,"XXL":37.5}},{"code":"G","name":"Cuff opening width, relaxed","key":"cuff","zone":"rib_trim","view":"front","measureMethod":"Lay the cuff flat without stretching and measure across the finished opening from fold to fold.","baseMIn":3.75,"gradeIn":0.25,"tolIn":0.125,"baseMCm":9.5,"gradeCm":0.6,"tolCm":0.3,"gradedIn":{"XS":3.25,"S":3.5,"M":3.75,"L":4,"XL":4.25,"XXL":4.5},"gradedCm":{"XS":8.3,"S":8.9,"M":9.5,"L":10.2,"XL":10.8,"XXL":11.4}},{"code":"H","name":"Hem rib height","key":"rib","zone":"rib_trim","view":"front","measureMethod":"At center front, measure perpendicular to the rib attachment seam down to the finished fold.","baseMIn":2.75,"gradeIn":0,"tolIn":0.125,"baseMCm":7,"gradeCm":0,"tolCm":0.3,"gradedIn":{"XS":2.75,"S":2.75,"M":2.75,"L":2.75,"XL":2.75,"XXL":2.75},"gradedCm":{"XS":7,"S":7,"M":7,"L":7,"XL":7,"XXL":7}}]},{"id":"crewneck","name":"Heavyweight Crewneck Sweatshirt","styleCode":"TP-CR-420","fabricClass":"knit","defaultFabric":"420 GSM 100% cotton loopback French terry","defaultSeamSpec":"ISO 514 at side seams and rib joins. ISO 406 at neck seam topstitching.","washCondition":"Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.","poms":[{"code":"A","name":"Chest width, 1\" below armhole","key":"chest","zone":"major_body","view":"front","measureMethod":"Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.","baseMIn":23,"gradeIn":1,"tolIn":0.5,"baseMCm":58.4,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":21,"S":22,"M":23,"L":24,"XL":25,"XXL":26},"gradedCm":{"XS":53.3,"S":55.9,"M":58.4,"L":61,"XL":63.5,"XXL":66}},{"code":"B","name":"Body length from HPS","key":"length","zone":"length","view":"front","measureMethod":"Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.","baseMIn":27.5,"gradeIn":1,"tolIn":0.5,"baseMCm":69.9,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":25.5,"S":26.5,"M":27.5,"L":28.5,"XL":29.5,"XXL":30.5},"gradedCm":{"XS":64.8,"S":67.3,"M":69.9,"L":72.4,"XL":74.9,"XXL":77.5}},{"code":"C","name":"Sleeve length from shoulder point","key":"sleeve","zone":"sleeve","view":"front","measureMethod":"Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.","baseMIn":23.25,"gradeIn":0.5,"tolIn":0.5,"baseMCm":59.1,"gradeCm":1.3,"tolCm":1.3,"gradedIn":{"XS":22.25,"S":22.75,"M":23.25,"L":23.75,"XL":24.25,"XXL":24.75},"gradedCm":{"XS":56.5,"S":57.8,"M":59.1,"L":60.3,"XL":61.6,"XXL":62.9}},{"code":"D","name":"Hem width, relaxed","key":"hem","zone":"major_body","view":"front","measureMethod":"Let the rib recover. Measure straight across the bottom edge from side to side without tension.","baseMIn":19.75,"gradeIn":1,"tolIn":0.5,"baseMCm":50.2,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":17.75,"S":18.75,"M":19.75,"L":20.75,"XL":21.75,"XXL":22.75},"gradedCm":{"XS":45.1,"S":47.6,"M":50.2,"L":52.7,"XL":55.2,"XXL":57.8}},{"code":"E","name":"Shoulder width, point to point","key":"shoulder","zone":"shoulder","view":"back","measureMethod":"Measure straight across the back between the left and right shoulder and armhole seam intersections.","baseMIn":22,"gradeIn":1,"tolIn":0.375,"baseMCm":55.9,"gradeCm":2.5,"tolCm":1,"gradedIn":{"XS":20,"S":21,"M":22,"L":23,"XL":24,"XXL":25},"gradedCm":{"XS":50.8,"S":53.3,"M":55.9,"L":58.4,"XL":61,"XXL":63.5}},{"code":"F","name":"Neck width, seam to seam","key":"neck","zone":"opening_minor","view":"front","measureMethod":"Measure straight between the neck seam intersections at the shoulders. Exclude the rib width.","baseMIn":7.75,"gradeIn":0.25,"tolIn":0.25,"baseMCm":19.7,"gradeCm":0.6,"tolCm":0.6,"gradedIn":{"XS":7.25,"S":7.5,"M":7.75,"L":8,"XL":8.25,"XXL":8.5},"gradedCm":{"XS":18.4,"S":19.1,"M":19.7,"L":20.3,"XL":21,"XXL":21.6}},{"code":"G","name":"Cuff opening width, relaxed","key":"cuff","zone":"rib_trim","view":"front","measureMethod":"Lay the cuff flat without stretching and measure across the finished opening from fold to fold.","baseMIn":3.625,"gradeIn":0.25,"tolIn":0.125,"baseMCm":9.2,"gradeCm":0.6,"tolCm":0.3,"gradedIn":{"XS":3.125,"S":3.375,"M":3.625,"L":3.875,"XL":4.125,"XXL":4.375},"gradedCm":{"XS":7.9,"S":8.6,"M":9.2,"L":9.8,"XL":10.5,"XXL":11.1}},{"code":"H","name":"Collar & hem rib height","key":"rib","zone":"rib_trim","view":"front","measureMethod":"Measure each rib separately at center front, from the attachment seam to the folded edge. Confirm both depths on the fit sample.","baseMIn":2.5,"gradeIn":0,"tolIn":0.125,"baseMCm":6.4,"gradeCm":0,"tolCm":0.3,"gradedIn":{"XS":2.5,"S":2.5,"M":2.5,"L":2.5,"XL":2.5,"XXL":2.5},"gradedCm":{"XS":6.4,"S":6.4,"M":6.4,"L":6.4,"XL":6.4,"XXL":6.4}}]},{"id":"woven-trouser","name":"Woven Utility Trouser","styleCode":"TP-UT-390","fabricClass":"woven","defaultFabric":"11.5 oz / 390 GSM 100% cotton twill","defaultSeamSpec":"ISO 301 at panels and pockets. Two rows of ISO 401 at flat-felled inseams.","washCondition":"Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.","poms":[{"code":"A","name":"Waist width, aligned and flat","key":"waist","zone":"waist_hip","view":"front","measureMethod":"Close the fly, align the front and back waistband edges and measure straight across the top edge.","baseMIn":16,"gradeIn":1,"tolIn":0.375,"baseMCm":40.6,"gradeCm":2.5,"tolCm":1,"gradedIn":{"XS":14,"S":15,"M":16,"L":17,"XL":18,"XXL":19},"gradedCm":{"XS":35.6,"S":38.1,"M":40.6,"L":43.2,"XL":45.7,"XXL":48.3}},{"code":"B","name":"Low hip width, 8\" below waist","key":"hip","zone":"waist_hip","view":"front","measureMethod":"Mark 8\" down from the top of the waistband at center front. Measure horizontally across both legs, edge to edge.","baseMIn":21,"gradeIn":1,"tolIn":0.5,"baseMCm":53.3,"gradeCm":2.5,"tolCm":1.3,"gradedIn":{"XS":19,"S":20,"M":21,"L":22,"XL":23,"XXL":24},"gradedCm":{"XS":48.3,"S":50.8,"M":53.3,"L":55.9,"XL":58.4,"XXL":61}},{"code":"C","name":"Front rise incl. waistband","key":"frontRise","zone":"rise_crotch","view":"front","measureMethod":"Follow the center front seam from the crotch junction to the top of the waistband with a flexible tape.","baseMIn":11.25,"gradeIn":0.375,"tolIn":0.25,"baseMCm":28.6,"gradeCm":1,"tolCm":0.6,"gradedIn":{"XS":10.5,"S":10.875,"M":11.25,"L":11.625,"XL":12,"XXL":12.375},"gradedCm":{"XS":26.7,"S":27.6,"M":28.6,"L":29.5,"XL":30.5,"XXL":31.4}},{"code":"D","name":"Back rise incl. waistband","key":"backRise","zone":"rise_crotch","view":"back","measureMethod":"Follow the center back seam from the crotch junction over the seat curve to the top of the waistband.","baseMIn":15.25,"gradeIn":0.5,"tolIn":0.25,"baseMCm":38.7,"gradeCm":1.3,"tolCm":0.6,"gradedIn":{"XS":14.25,"S":14.75,"M":15.25,"L":15.75,"XL":16.25,"XXL":16.75},"gradedCm":{"XS":36.2,"S":37.5,"M":38.7,"L":40,"XL":41.3,"XXL":42.5}},{"code":"E","name":"Thigh width, 1\" below crotch","key":"thigh","zone":"major_body","view":"front","measureMethod":"Mark 1\" down the inseam. Measure across one leg perpendicular to the grainline, from inseam to outseam.","baseMIn":12.75,"gradeIn":0.5,"tolIn":0.375,"baseMCm":32.4,"gradeCm":1.3,"tolCm":1,"gradedIn":{"XS":11.75,"S":12.25,"M":12.75,"L":13.25,"XL":13.75,"XXL":14.25},"gradedCm":{"XS":29.8,"S":31.1,"M":32.4,"L":33.7,"XL":34.9,"XXL":36.2}},{"code":"F","name":"Knee width, 13\" below crotch","key":"knee","zone":"major_body","view":"front","measureMethod":"Mark 13\" down the inseam. Measure straight across one leg perpendicular to the grainline.","baseMIn":9.25,"gradeIn":0.375,"tolIn":0.25,"baseMCm":23.5,"gradeCm":1,"tolCm":0.6,"gradedIn":{"XS":8.5,"S":8.875,"M":9.25,"L":9.625,"XL":10,"XXL":10.375},"gradedCm":{"XS":21.6,"S":22.5,"M":23.5,"L":24.4,"XL":25.4,"XXL":26.4}},{"code":"G","name":"Leg opening width, flat","key":"legOpening","zone":"opening_minor","view":"front","measureMethod":"Flatten one leg opening and measure across the finished hem from inside edge to outside edge.","baseMIn":8.25,"gradeIn":0.25,"tolIn":0.25,"baseMCm":21,"gradeCm":0.6,"tolCm":0.6,"gradedIn":{"XS":7.75,"S":8,"M":8.25,"L":8.5,"XL":8.75,"XXL":9},"gradedCm":{"XS":19.7,"S":20.3,"M":21,"L":21.6,"XL":22.2,"XXL":22.9}},{"code":"H","name":"Inseam length, crotch to hem","key":"inseam","zone":"inseam","view":"front","measureMethod":"Run the tape along the inseam from the crotch junction to the finished bottom edge. Check both legs.","baseMIn":31,"gradeIn":0,"tolIn":0.5,"baseMCm":78.7,"gradeCm":0,"tolCm":1.3,"gradedIn":{"XS":31,"S":31,"M":31,"L":31,"XL":31,"XXL":31},"gradedCm":{"XS":78.7,"S":78.7,"M":78.7,"L":78.7,"XL":78.7,"XXL":78.7}}]}]}
+</script>
+<script>
+'use strict';
+const spec = JSON.parse(document.getElementById('reference-data').textContent);
+const defaultShifts = spec.fitShifts;
+const CM_PER_INCH = 2.54;
+const IMPERIAL_GRID = 0.125;
+
+function parseMeasurement(raw, defaultUnit = 'in') {
+  if (typeof raw !== 'string' && typeof raw !== 'number') return null;
+  const text = String(raw).trim();
+  const suffix = /("|in|cm)$/i.exec(text);
+  const unit = suffix ? (suffix[1].toLowerCase() === 'cm' ? 'cm' : 'in') : defaultUnit;
+  if (unit !== 'in' && unit !== 'cm') return null;
+
+  const number = suffix ? text.slice(0, suffix.index).trimEnd() : text;
+  const fraction = /^([+-]?)(?:(\d+)\s+)?(\d+)\/(\d+)$/.exec(number);
+  let value;
+  if (fraction) {
+    const [, sign, whole, numerator, denominator] = fraction;
+    if (!Number(denominator) || (whole && +numerator >= +denominator)) return null;
+    value = (sign === '-' ? -1 : 1) * (Number(whole ?? 0) + numerator / denominator);
+  } else if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(number)) {
+    value = Number(number);
+  } else {
+    return null;
+  }
+  const valueIn = unit === 'cm' ? cmToInch(value) : value;
+  return Number.isFinite(valueIn) ? { valueIn, unit, raw } : null;
+}
+
+function formatImperial(valueIn) {
+  const eighths = Math.round(Math.abs(valueIn) / IMPERIAL_GRID);
+  const whole = Math.floor(eighths / 8);
+  const fraction = ['', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4', '7/8'][eighths % 8];
+  const sign = valueIn < 0 && eighths ? '-' : '';
+  return sign + ([whole, fraction].filter(Boolean).join(' ') || '0');
+}
+
+function formatMetric(valueIn) {
+  return (Math.round(valueIn * 25.4) / 10).toFixed(1);
+}
+
+function inchToCm(inches, decimals = 1) {
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 12) {
+    throw new RangeError('Metric precision must be an integer from 0 to 12.');
+  }
+  const scale = 10 ** decimals;
+  return Math.round(inches * Number((CM_PER_INCH * scale).toFixed(2))) / scale;
+}
+
+function cmToInch(cm) {
+  return cm / CM_PER_INCH;
+}
+
+function imperialGridDeviation(valueIn, grid = IMPERIAL_GRID) {
+  if (!(grid > 0 && Number.isFinite(grid))) throw new RangeError('Invalid grid spacing.');
+  return Math.abs(valueIn - Math.round(valueIn / grid) * grid);
+}
+
+const SIZES = Object.freeze(['XS', 'S', 'M', 'L', 'XL', 'XXL']);
+const BASE_SIZE_INDEX = 2;
+
+function gradeRow({ baseMIn, gradeIn, manualOverrides = {} }) {
+  if (!Number.isFinite(baseMIn) || !Number.isFinite(gradeIn)) {
+    throw new TypeError('Base and grade must be finite numbers in inches.');
+  }
+  for (const [size, value] of Object.entries(manualOverrides)) {
+    if (!SIZES.includes(size) || !Number.isFinite(value)) {
+      throw new TypeError('Invalid manual override for ' + size + '.');
+    }
+  }
+  return Object.fromEntries(SIZES.map((size, i) => {
+    const target = baseMIn + (i - BASE_SIZE_INDEX) * gradeIn;
+    const value = Object.hasOwn(manualOverrides, size) ? manualOverrides[size] : target;
+    return [size, Number(value.toFixed(10))];
+  }));
+}
+
+function gradeGarment(garment, { fit = 'regular', fitShifts = defaultShifts, unit = 'in' } = {}) {
+  if (!Object.hasOwn(fitShifts, fit)) throw new RangeError('Unknown fit block.');
+  if (unit !== 'in' && unit !== 'cm') throw new RangeError('Unknown unit.');
+  const shifts = fitShifts[fit];
+  return garment.poms.map(pom => {
+    const shift = Object.hasOwn(shifts, pom.key) ? shifts[pom.key] : 0;
+    const baseMIn = pom.baseMIn + shift;
+    const gradedIn = gradeRow({ ...pom, baseMIn });
+    const gradedCm = Object.fromEntries(SIZES.map(s => [s, inchToCm(gradedIn[s])]));
+    return {
+      ...pom, garmentId: garment.id, fabricClass: garment.fabricClass,
+      baseMIn, baseMCm: inchToCm(baseMIn),
+      gradeCm: inchToCm(pom.gradeIn), tolCm: inchToCm(pom.tolIn),
+      gradedIn, gradedCm, unit, values: unit === 'cm' ? gradedCm : gradedIn,
+    };
+  });
+}
+
+function checkSampleMeasurement({ targetIn, tolIn, actualIn }) {
+  if (![targetIn, tolIn, actualIn].every(Number.isFinite) || tolIn < 0) {
+    throw new RangeError('Use finite measurements and a nonnegative tolerance.');
+  }
+  const minIn = targetIn - tolIn;
+  const maxIn = targetIn + tolIn;
+  const deltaIn = Number((actualIn - targetIn).toFixed(12));
+  const pass = Math.abs(deltaIn) <= tolIn + 1e-12;
+  return {
+    pass, deltaIn, deltaCm: inchToCm(deltaIn, 6),
+    minIn: Number(minIn.toFixed(12)), maxIn: Number(maxIn.toFixed(12)),
+    status: pass ? 'PASS' : 'FAIL',
+  };
+}
+// Flat sketches show tape placement. Dimensions come from the selected row.
+const outlines = {
+  tee: 'M89 52 130 38Q150 48 170 38L211 52 272 100 239 141 212 125 215 243H85L88 125 61 141 28 100Z',
+  crewneck: 'M90 52 130 38Q150 48 170 38L210 52Q228 57 234 78L277 215 246 227 213 132 216 244H84L87 132 54 227 23 215 66 78Q72 57 90 52Z',
+  hoodie: 'M90 65 124 52Q150 60 176 52L210 65Q228 70 234 88L277 215 246 227 213 137 216 244H84L87 137 54 227 23 215 66 88Q72 70 90 65Z',
+  'woven-trouser': 'M100 23H200L211 80 206 247H158L150 98 142 247H94L89 80Z',
+};
+const measurements = {
+  tee: [[88,132,212,132],[130,38,130,243],[211,52,272,100],[272,100,239,141],
+    [89,52,211,52],[130,38,170,38],[150,38,150,64],[85,243,215,243]],
+  crewneck: [[87,139,213,139],[130,38,130,244],[210,52,277,215],[84,244,216,244],
+    [90,52,210,52],[130,38,170,38],[246,227,277,215],[107,225,107,244]],
+  hoodie: [[87,144,213,144],[124,52,124,244],[210,65,277,215],[84,244,216,244],
+    [90,65,210,65],[150,71,150,10],[246,227,277,215],[107,225,107,244]],
+  'woven-trouser': [[100,23,200,23],[90,72,210,72],[150,98,150,23],[150,98,150,23],
+    [90,105,150,105],[92,164,146,164],[94,247,142,247],[150,98,142,247]],
+};
+
+function drawing(id, p) {
+  const back = p.view === 'back';
+  const tee = id === 'tee';
+  const hood = id === 'hoodie';
+  const pants = id === 'woven-trouser';
+  let seams;
+  if (pants) {
+    seams = '<path d="M97 36H203M150 36V98M94 239H142M158 239H206M115 21V38M185 21V38"/>' +
+      (back ? '<path d="M100 58H138V82L119 89 100 82ZM162 58H200V82L181 89 162 82Z"/>' :
+        '<path d="M124 36Q120 58 93 63M176 36Q180 58 207 63M160 36V71Q160 81 150 81"/><circle cx="154" cy="30" r="2"/>');
+  } else {
+    seams = tee ?
+      '<path d="M89 52Q105 91 88 125M211 52Q195 91 212 125M35 95 68 137M265 95 232 137M85 235H215"/>' :
+      '<path d="M90 65Q104 94 87 137M210 65Q196 94 213 137M84 225H216M29 198 60 210M271 198 240 210"/>';
+    if (!tee && !hood) seams += '<path d="M90 52V65M210 52V65"/>';
+    if (hood) {
+      seams += back ?
+        '<path fill="white" d="M124 52Q110 10 150 10T176 52Q178 71 150 71T124 52Z"/><path d="M150 10V71"/>' :
+        '<path fill="white" d="M124 52Q110 10 150 10T176 52L147 74ZM124 52Q150 6 176 52L147 74Z"/><path d="M139 65V111M162 63V105M120 162H180Q181 181 200 188V215H100V188Q119 181 120 162Z"/>';
+    } else {
+      seams += back ? '<path d="M124 40Q150 60 176 40"/>' :
+        '<path d="M130 38C130 64 170 64 170 38M124 40C124 72 176 72 176 40"/>';
+    }
+  }
+  const [x,y,u,v] = measurements[id][p.code.charCodeAt(0)-65];
+  const angle = Math.atan2(v-y,u-x);
+  const dx = Math.cos(angle), dy = Math.sin(angle);
+  const cx = Math.min(285,Math.max(15,u+dx*18));
+  const cy = Math.min(262,Math.max(13,v+dy*18));
+  return `<div class="view">${p.view}</div>
+    <svg viewBox="0 0 300 280" role="img" aria-label="${p.view} view, point ${p.code}">
+      <g stroke="#171614" stroke-width="1.6" stroke-linejoin="round" fill="white">
+        <path d="${outlines[id]}"/>
+        <g fill="none" stroke-width="1.2">${seams}</g>
+        <path d="M150 82V221" stroke="#c8c6be" stroke-width="1" stroke-dasharray="4 4"/>
+      </g>
+      <g stroke="#a8361b" stroke-width="2.2">
+        <path d="M${x} ${y}L${u} ${v}"/>
+        <path d="M${x-6*dy} ${y+6*dx}l${12*dy} ${-12*dx}M${u-6*dy} ${v+6*dx}l${12*dy} ${-12*dx}"/>
+        <circle cx="${cx}" cy="${cy}" r="10" fill="#a8361b"/>
+      </g>
+      <text x="${cx}" y="${cy+4.5}" fill="white" font-size="13" font-weight="700" text-anchor="middle">${p.code}</text>
+    </svg>`;
+}
+const byId = id => document.getElementById(id);
+const { garments, toleranceBands, stitchStandards } = spec;
+const state = { category: 'all', fit: 'regular', unit: 'in' };
+const selected = new Map(garments.map(g => [g.id, 'A']));
+const unitLabels = { in: 'Inches (1/8")', cm: 'Centimeters (0.1 cm)' };
+const fitLabels = { regular: 'Regular', oversized: 'Oversized', slim: 'Slim' };
+const categories = {
+  all: 'All', tee: 'Boxy T-Shirt', hoodie: 'Pullover Hoodie',
+  crewneck: 'Crewneck Sweatshirt', 'woven-trouser': 'Woven Trouser',
+};
+const format = n => state.unit === 'in' ? formatImperial(n) : formatMetric(n);
+const graded = g => gradeGarment(g, state);
+const headers = [...SIZES, 'Grade', 'Tol.'];
+
+function buttons(group, key, labels) {
+  for (const [value, label] of Object.entries(labels)) {
+    const button = document.createElement('button');
+    if (outlines[value]) {
+      button.innerHTML = `<svg viewBox="0 0 300 280" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="round" aria-hidden="true">
+        <path d="${outlines[value]}"/>${value === 'hoodie' ? '<path d="M120 52Q150 -22 180 52"/>' : ''}</svg>`;
+    }
+    button.append(label);
+    button.dataset.value = value;
+    button.setAttribute('aria-pressed', state[key] === value);
+    button.addEventListener('click', () => {
+      if (state[key] === value) return;
+      state[key] = value;
+      for (const id of key === 'unit' ? ['unit','calcUnit'] : [group]) {
+        for (const b of byId(id).querySelectorAll('button')) {
+          b.setAttribute('aria-pressed', b.dataset.value === value);
+        }
+      }
+      renderSheets();
+      if (key === 'unit') {
+        renderMatrix();
+        showInputs();
+      }
+      if (key === 'fit' && byId('preset').value) loadPreset();
+      update();
+    });
+    byId(group).append(button);
+  }
+}
+
+function renderSheets() {
+  byId('sheets').replaceChildren();
+  for (const garment of garments) {
+    if (state.category !== 'all' && garment.id !== state.category) continue;
+    const g = garment;
+    const rows = graded(g);
+    const sheet = document.createElement('article');
+    sheet.className = 'sheet';
+    sheet.innerHTML = `
+      <div class="line sheet-head">
+        <div class="heading"><span class="serial">${g.styleCode}</span><h3>${g.name}</h3></div>
+        <div class="meta"><span>${g.defaultFabric}</span><span>${state.fit} / ${state.unit}</span></div>
+      </div>
+      <div class="sheet-body">
+        <figure><div class="drawing"></div><figcaption aria-live="polite"></figcaption></figure>
+        <table class="chart" aria-label="${g.name} (${state.unit})">
+          <thead><tr><th>Point of measure</th>${headers.map(h => '<th>' + (h === 'Tol.' ? '&plusmn; Tol.' : h) + '</th>').join('')}</tr></thead>
+          <tbody>${rows.map(p => `<tr>
+            <th scope="row"><button data-code="${p.code}"><span>${p.code}</span>${p.name}</button></th>
+            ${[...SIZES.map(s => p.gradedIn[s]),p.gradeIn,p.tolIn].map((n,i) =>
+              `<td data-label="${headers[i]}">${i === 7 ? '&plusmn;' : ''}${format(n)}</td>`).join('')}
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <div class="sheet-foot"><b>${g.fabricClass === 'knit' ? 'Knit' : 'Woven'} construction</b> &nbsp; ${g.defaultSeamSpec}
+        <br><b>Sample prep</b> &nbsp; ${g.washCondition}</div>`;
+    function focusRow(code) {
+      selected.set(g.id, code);
+      const p = rows.find(row => row.code === code);
+      sheet.querySelector('.drawing').innerHTML = drawing(g.id, p);
+      sheet.querySelector('figcaption').innerHTML = `<b>${code} &middot; ${p.name}</b>${p.measureMethod}<br>
+        <a class="load" href="#calculator">Check this POM &darr;</a>`;
+      sheet.querySelector('.load').onclick = () => {
+        byId('preset').value = g.id + ':' + code;
+        loadPreset();
+      };
+      for (const button of sheet.querySelectorAll('button')) {
+        const current = button.dataset.code === code;
+        button.setAttribute('aria-pressed', current);
+        button.closest('tr').classList.toggle('active', current);
+      }
+    }
+    for (const button of sheet.querySelectorAll('button')) {
+      button.onclick = () => focusRow(button.dataset.code);
+    }
+    focusRow(selected.get(g.id));
+    byId('sheets').append(sheet);
+  }
+}
+
+function renderMatrix() {
+  document.querySelectorAll('.matrixUnit').forEach(node => node.textContent = state.unit);
+  const pair = b => format(b.defaultTolIn) + ' / ' + format(b.maxTolIn);
+  byId('bands').innerHTML = Object.entries(toleranceBands.knit).map(([zone, knit]) => {
+    const woven = toleranceBands.woven[zone];
+    return `<tr><th scope="row">${knit.zoneLabel}</th>
+      <td class="numeric" data-label="Knit">${pair(knit)}</td>
+      <td class="numeric" data-label="Woven">${pair(woven)}</td>
+      <td data-label="Inspection notes"><b>Knit</b> &middot; ${knit.qcNote}<br><b>Woven</b> &middot; ${woven.qcNote}</td></tr>`;
+  }).join('');
+}
+
+const inputs = { base: null, grade: null, tol: null, actual: null };
+function showInputs() {
+  document.querySelectorAll('.u').forEach(node => node.textContent = '(' + state.unit + ')');
+  for (const [id, n] of Object.entries(inputs)) {
+    const field = byId(id);
+    if (n === null) continue;
+    if (byId('preset').value && id !== 'actual') field.value = format(n);
+    else if (state.unit === 'cm') field.value = String(inchToCm(n, 8));
+    else field.value = imperialGridDeviation(n) < 1e-9 ? formatImperial(n) : String(+n.toFixed(10));
+  }
+}
+
+function loadPreset() {
+  const [id, code] = byId('preset').value.split(':');
+  if (!id) {
+    for (const key of Object.keys(inputs)) {
+      inputs[key] = null;
+      byId(key).value = '';
+    }
+  } else {
+    const garment = garments.find(g => g.id === id);
+    const pom = graded(garment).find(p => p.code === code);
+    byId('fabric').value = garment.fabricClass;
+    byId('zone').value = pom.zone;
+    inputs.base = pom.baseMIn;
+    inputs.grade = pom.gradeIn;
+    inputs.tol = pom.tolIn;
+    inputs.actual = null;
+    byId('actual').value = '';
+  }
+  showInputs();
+  update();
+}
+
+function update() {
+  const { base, grade, tol, actual } = inputs;
+  const target = byId('size').value;
+  const band = toleranceBands[byId('fabric').value][byId('zone').value];
+  const alerts = [];
+  for (const [id, n] of Object.entries(inputs)) {
+    const field = byId(id);
+    const invalid = n === null && field.value.trim() !== '';
+    field.setAttribute('aria-invalid', invalid);
+    if (invalid) alerts.push('Check ' + field.labels[0].textContent.toLowerCase() + '. Use a decimal or fraction.');
+    if (id === 'actual' || n === null || state.unit === 'cm') continue;
+    const grid = id === 'tol' && n <= 0.125 ? 0.0625 : 0.125;
+    if (imperialGridDeviation(n, grid) > 0.005) {
+      alerts.push(field.labels[0].textContent + ' is off the ' + (grid === 0.125 ? '1/8' : '1/16') + '" grid. The strip shows nearest eighths.');
+    }
+  }
+  if (grade < 0) alerts.push('Negative grade. Use zero for a fixed measurement.');
+  if (tol !== null && tol < band.minTolIn) alerts.push('Tolerance must be at least 1/16 in.');
+  if (tol > band.maxTolIn + 1e-10) alerts.push('Tolerance exceeds the ' + byId('fabric').value + ' ceiling of ' + format(band.maxTolIn) + ' ' + state.unit + '.');
+  if (actual !== null && actual <= 0) alerts.push('The sample measurement must be positive.');
+  const run = base !== null && grade !== null ? gradeRow({ baseMIn: base, gradeIn: grade }) : null;
+  const positive = run && SIZES.every(s => run[s] > 0);
+  if (run && !positive) alerts.push('Every size must have a positive target.');
+  byId('strip').innerHTML = SIZES.map(s =>
+    `<div class="${s === target ? 'current' : ''}"><b>${s}</b>${run ? formatImperial(run[s]) : '&mdash;'}<small>${run ? formatMetric(run[s]) + ' cm' : '&mdash;'}</small></div>`).join('');
+  byId('alerts').replaceChildren(...alerts.map(text => {
+    const line = document.createElement('div');
+    line.textContent = text;
+    return line;
+  }));
+  const status = byId('status');
+  byId('inspection').textContent = 'Sample check / ' + target;
+  status.className = 'status';
+  status.textContent = 'Pending';
+  byId('delta').textContent = '';
+  byId('range').textContent = 'Enter a base, grade and tolerance.';
+  if (!positive || grade < 0 || tol === null || tol < band.minTolIn || tol > band.maxTolIn + 1e-10) {
+    if (alerts.length) {
+      status.textContent = 'Check inputs';
+      byId('range').textContent = 'Resolve the measurement issues below to check a sample.';
+    }
+    return;
+  }
+  const qc = checkSampleMeasurement({ targetIn: run[target], tolIn: tol, actualIn: actual ?? run[target] });
+  const precise = n => String(+(state.unit === 'in' ? n : n * CM_PER_INCH).toFixed(8));
+  byId('range').textContent = 'Allowed ' + precise(qc.minIn) + ' to ' + precise(qc.maxIn) + ' ' + state.unit +
+    ' (target ' + precise(run[target]) + ' ' + state.unit + ')';
+  if (actual === null || actual <= 0) {
+    byId('delta').textContent = 'Enter a sample value';
+    return;
+  }
+  status.textContent = qc.status;
+  status.classList.add(qc.pass ? 'pass' : 'fail');
+  byId('delta').textContent = (qc.deltaIn > 0 ? '+' : '') + precise(qc.deltaIn) + ' ' + state.unit + ' from target';
+}
+
+byId('print').onclick = () => window.print();
+buttons('category', 'category', categories);
+buttons('fit', 'fit', fitLabels);
+buttons('unit', 'unit', unitLabels);
+buttons('calcUnit', 'unit', unitLabels);
+byId('seams').innerHTML = stitchStandards.map(s =>
+  `<tr><th scope="row">${s.code}</th><td data-label="Stitch">${s.name}</td><td data-label="SPI" class="numeric">${s.spi}</td><td data-label="Operation">${s.application}</td></tr>`).join('');
+for (const [zone, band] of Object.entries(toleranceBands.knit)) {
+  byId('zone').add(new Option(band.zoneLabel, zone));
+}
+for (const size of SIZES) byId('size').add(new Option(size, size));
+byId('size').value = 'M';
+byId('size').onchange = update;
+byId('preset').add(new Option('Custom measurements', ''));
+for (const g of garments) {
+  const group = document.createElement('optgroup');
+  group.label = g.name;
+  for (const p of g.poms) group.append(new Option(categories[g.id] + ' / ' + p.code + ' - ' + p.name, g.id + ':' + p.code));
+  byId('preset').append(group);
+}
+byId('preset').value = 'tee:A';
+byId('preset').onchange = loadPreset;
+for (const id of ['fabric', 'zone']) {
+  byId(id).onchange = () => {
+    byId('preset').value = '';
+    showInputs();
+    update();
+  };
+}
+for (const id of Object.keys(inputs)) {
+  byId(id).oninput = event => {
+    const field = event.target;
+    inputs[id] = parseMeasurement(field.value, state.unit)?.valueIn ?? null;
+    if (id !== 'actual' && byId('preset').value) {
+      byId('preset').value = '';
+      const typed = field.value;
+      showInputs();
+      field.value = typed;
+    }
+    update();
+  };
+}
+renderSheets();
+renderMatrix();
+loadPreset();
+</script>
+</body>
+</html>

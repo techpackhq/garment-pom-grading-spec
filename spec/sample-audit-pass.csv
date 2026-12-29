@@ -1,0 +1,9 @@
+garment_id,fabric_class,pom_code,pom_name,zone,view,base_m_in,grade_in,tol_in,xs_in,s_in,m_in,l_in,xl_in,xxl_in,base_m_cm,grade_cm,tol_cm
+tee,knit,A,"Chest width, 1"" below armhole",major_body,front,22.5,1,0.5,20.5,21.5,22.5,23.5,24.5,25.5,57.2,2.5,1.3
+tee,knit,B,Body length from HPS,length,front,27.5,1,0.5,25.5,26.5,27.5,28.5,29.5,30.5,69.9,2.5,1.3
+tee,knit,C,Sleeve length from shoulder point,sleeve,front,9,0.375,0.375,8.25,8.625,9,9.375,9.75,10.125,22.9,1,1
+tee,knit,D,"Sleeve opening width, flat",opening_minor,front,7.75,0.375,0.25,7,7.375,7.75,8.125,8.5,8.875,19.7,1,0.6
+tee,knit,E,"Shoulder width, point to point",shoulder,back,21.5,1,0.375,19.5,20.5,21.5,22.5,23.5,24.5,54.6,2.5,1
+tee,knit,F,"Neck width, seam to seam",opening_minor,front,7.5,0.25,0.25,7,7.25,7.5,7.75,8,8.25,19.1,0.6,0.6
+tee,knit,G,Front neck drop from HPS,opening_minor,front,3.75,0.125,0.125,3.5,3.625,3.75,3.875,4,4.125,9.5,0.3,0.3
+tee,knit,H,"Hem width, flat",major_body,front,22.5,1,0.5,20.5,21.5,22.5,23.5,24.5,25.5,57.2,2.5,1.3

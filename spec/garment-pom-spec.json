@@ -1,0 +1,1255 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-28",
+  "notice": "These specs and tolerances are factory RFQ baselines. Verify them on a physical fit sample before bulk production.",
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "baseSize": "M",
+  "units": {
+    "imperialGridInches": 0.125,
+    "cmPerInch": 2.54,
+    "metricDecimals": 1
+  },
+  "toleranceBands": {
+    "knit": {
+      "major_body": {
+        "zoneLabel": "Major body widths",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.75,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.9,
+        "qcNote": "Smooth the chest and hem without pulling across the grain."
+      },
+      "length": {
+        "zoneLabel": "Body length",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.75,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.9,
+        "qcNote": "Let the garment relax flat. Exclude the neck rib at the high point shoulder."
+      },
+      "sleeve": {
+        "zoneLabel": "Sleeve length",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.625,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.6,
+        "qcNote": "Support the sleeve and lay the cuff flat without stretching it."
+      },
+      "shoulder": {
+        "zoneLabel": "Shoulder width",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Align shoulder seams and keep the back neck relaxed."
+      },
+      "opening_minor": {
+        "zoneLabel": "Small openings",
+        "defaultTolIn": 0.25,
+        "maxTolIn": 0.375,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.6,
+        "maxTolCm": 1,
+        "qcNote": "Let the binding recover before measuring between finished edges."
+      },
+      "rib_trim": {
+        "zoneLabel": "Rib and trim",
+        "defaultTolIn": 0.125,
+        "maxTolIn": 0.25,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.3,
+        "maxTolCm": 0.6,
+        "qcNote": "Check the relaxed rib after recovery. Exclude seam allowances."
+      },
+      "waist_hip": {
+        "zoneLabel": "Waist and hip",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.75,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.9,
+        "qcNote": "Allow elastic to recover and record the relaxed width."
+      },
+      "rise_crotch": {
+        "zoneLabel": "Rise and crotch",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Follow the rise seam with a flexible tape. Keep the gusset relaxed."
+      },
+      "inseam": {
+        "zoneLabel": "Inseam",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.75,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.9,
+        "qcNote": "Support both legs and check for torque before measuring each inseam."
+      }
+    },
+    "woven": {
+      "major_body": {
+        "zoneLabel": "Major body widths",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Button the front and square the side seams before measuring."
+      },
+      "length": {
+        "zoneLabel": "Body length",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Square the placket and measure parallel to center front."
+      },
+      "sleeve": {
+        "zoneLabel": "Sleeve length",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Close the cuff and flatten the sleeve along its outside edge."
+      },
+      "shoulder": {
+        "zoneLabel": "Shoulder width",
+        "defaultTolIn": 0.25,
+        "maxTolIn": 0.375,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.6,
+        "maxTolCm": 1,
+        "qcNote": "Measure straight across the back between armhole seam intersections."
+      },
+      "opening_minor": {
+        "zoneLabel": "Small openings",
+        "defaultTolIn": 0.125,
+        "maxTolIn": 0.25,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.3,
+        "maxTolCm": 0.6,
+        "qcNote": "Close any fasteners and flatten the opening without forcing the fold."
+      },
+      "rib_trim": {
+        "zoneLabel": "Rib and trim",
+        "defaultTolIn": 0.125,
+        "maxTolIn": 0.25,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.3,
+        "maxTolCm": 0.6,
+        "qcNote": "Check finished trim depth at both ends and at the midpoint."
+      },
+      "waist_hip": {
+        "zoneLabel": "Waist and hip",
+        "defaultTolIn": 0.375,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1,
+        "maxTolCm": 1.3,
+        "qcNote": "Close the fly and align the waistband edges. Check the hip at the specified drop."
+      },
+      "rise_crotch": {
+        "zoneLabel": "Rise and crotch",
+        "defaultTolIn": 0.25,
+        "maxTolIn": 0.375,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 0.6,
+        "maxTolCm": 1,
+        "qcNote": "Nest the crotch seams and follow the curve to the top of the waistband."
+      },
+      "inseam": {
+        "zoneLabel": "Inseam",
+        "defaultTolIn": 0.5,
+        "maxTolIn": 0.5,
+        "minTolIn": 0.0625,
+        "defaultTolCm": 1.3,
+        "maxTolCm": 1.3,
+        "qcNote": "Follow each inside leg seam from the crotch junction to the finished hem."
+      }
+    }
+  },
+  "stitchReference": "ISO 4915 / ASTM D6193. SPI ranges are proposed factory settings. Confirm stitch density on a sewn sample.",
+  "stitchStandards": [
+    {
+      "code": "ISO 406",
+      "name": "2-needle coverstitch",
+      "spi": "14-16",
+      "application": "Knit sleeve and bottom hems"
+    },
+    {
+      "code": "ISO 514",
+      "name": "4-thread overlock",
+      "spi": "12-14",
+      "application": "Knit side seams and neck rib attachment"
+    },
+    {
+      "code": "ISO 301",
+      "name": "Lockstitch",
+      "spi": "9-11",
+      "application": "Woven panels and pocket topstitching"
+    },
+    {
+      "code": "ISO 401",
+      "name": "Double-needle chainstitch (401 x 2)",
+      "spi": "9-11",
+      "application": "Denim and woven flat-felled seams, two parallel rows"
+    }
+  ],
+  "fitShifts": {
+    "regular": {
+      "chest": 0,
+      "length": 0,
+      "sleeve": 0,
+      "shoulder": 0,
+      "hem": 0,
+      "waist": 0,
+      "hip": 0,
+      "thigh": 0,
+      "knee": 0
+    },
+    "oversized": {
+      "chest": 2,
+      "length": 1,
+      "sleeve": 0.5,
+      "shoulder": 1.5,
+      "hem": 2,
+      "waist": 1,
+      "hip": 1.5,
+      "thigh": 0.75,
+      "knee": 0.5
+    },
+    "slim": {
+      "chest": -1.5,
+      "length": -0.5,
+      "sleeve": -0.25,
+      "shoulder": -1,
+      "hem": -1.5,
+      "waist": -0.5,
+      "hip": -1,
+      "thigh": -0.5,
+      "knee": -0.375
+    }
+  },
+  "garments": [
+    {
+      "id": "tee",
+      "name": "Boxy Heavyweight T-Shirt",
+      "styleCode": "TP-TS-280",
+      "fabricClass": "knit",
+      "defaultFabric": "280 GSM 100% combed cotton jersey",
+      "defaultSeamSpec": "ISO 514 at side seams and neck rib. ISO 406 at sleeve and bottom hems.",
+      "washCondition": "Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.",
+      "poms": [
+        {
+          "code": "A",
+          "name": "Chest width, 1\" below armhole",
+          "key": "chest",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.",
+          "baseMIn": 22.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 57.2,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 20.5,
+            "S": 21.5,
+            "M": 22.5,
+            "L": 23.5,
+            "XL": 24.5,
+            "XXL": 25.5
+          },
+          "gradedCm": {
+            "XS": 52.1,
+            "S": 54.6,
+            "M": 57.2,
+            "L": 59.7,
+            "XL": 62.2,
+            "XXL": 64.8
+          }
+        },
+        {
+          "code": "B",
+          "name": "Body length from HPS",
+          "key": "length",
+          "zone": "length",
+          "view": "front",
+          "measureMethod": "Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.",
+          "baseMIn": 27.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 69.9,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 25.5,
+            "S": 26.5,
+            "M": 27.5,
+            "L": 28.5,
+            "XL": 29.5,
+            "XXL": 30.5
+          },
+          "gradedCm": {
+            "XS": 64.8,
+            "S": 67.3,
+            "M": 69.9,
+            "L": 72.4,
+            "XL": 74.9,
+            "XXL": 77.5
+          }
+        },
+        {
+          "code": "C",
+          "name": "Sleeve length from shoulder point",
+          "key": "sleeve",
+          "zone": "sleeve",
+          "view": "front",
+          "measureMethod": "Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.",
+          "baseMIn": 9,
+          "gradeIn": 0.375,
+          "tolIn": 0.375,
+          "baseMCm": 22.9,
+          "gradeCm": 1,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 8.25,
+            "S": 8.625,
+            "M": 9,
+            "L": 9.375,
+            "XL": 9.75,
+            "XXL": 10.125
+          },
+          "gradedCm": {
+            "XS": 21,
+            "S": 21.9,
+            "M": 22.9,
+            "L": 23.8,
+            "XL": 24.8,
+            "XXL": 25.7
+          }
+        },
+        {
+          "code": "D",
+          "name": "Sleeve opening width, flat",
+          "key": "sleeveOpening",
+          "zone": "opening_minor",
+          "view": "front",
+          "measureMethod": "Flatten the sleeve hem and measure straight across the opening from fold to fold.",
+          "baseMIn": 7.75,
+          "gradeIn": 0.375,
+          "tolIn": 0.25,
+          "baseMCm": 19.7,
+          "gradeCm": 1,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 7,
+            "S": 7.375,
+            "M": 7.75,
+            "L": 8.125,
+            "XL": 8.5,
+            "XXL": 8.875
+          },
+          "gradedCm": {
+            "XS": 17.8,
+            "S": 18.7,
+            "M": 19.7,
+            "L": 20.6,
+            "XL": 21.6,
+            "XXL": 22.5
+          }
+        },
+        {
+          "code": "E",
+          "name": "Shoulder width, point to point",
+          "key": "shoulder",
+          "zone": "shoulder",
+          "view": "back",
+          "measureMethod": "Measure straight across the back between the left and right shoulder and armhole seam intersections.",
+          "baseMIn": 21.5,
+          "gradeIn": 1,
+          "tolIn": 0.375,
+          "baseMCm": 54.6,
+          "gradeCm": 2.5,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 19.5,
+            "S": 20.5,
+            "M": 21.5,
+            "L": 22.5,
+            "XL": 23.5,
+            "XXL": 24.5
+          },
+          "gradedCm": {
+            "XS": 49.5,
+            "S": 52.1,
+            "M": 54.6,
+            "L": 57.2,
+            "XL": 59.7,
+            "XXL": 62.2
+          }
+        },
+        {
+          "code": "F",
+          "name": "Neck width, seam to seam",
+          "key": "neck",
+          "zone": "opening_minor",
+          "view": "front",
+          "measureMethod": "Measure straight between the neck seam intersections at the shoulders. Exclude the rib width.",
+          "baseMIn": 7.5,
+          "gradeIn": 0.25,
+          "tolIn": 0.25,
+          "baseMCm": 19.1,
+          "gradeCm": 0.6,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 7,
+            "S": 7.25,
+            "M": 7.5,
+            "L": 7.75,
+            "XL": 8,
+            "XXL": 8.25
+          },
+          "gradedCm": {
+            "XS": 17.8,
+            "S": 18.4,
+            "M": 19.1,
+            "L": 19.7,
+            "XL": 20.3,
+            "XXL": 21
+          }
+        },
+        {
+          "code": "G",
+          "name": "Front neck drop from HPS",
+          "key": "neckDrop",
+          "zone": "opening_minor",
+          "view": "front",
+          "measureMethod": "Bridge the high shoulder points with a straightedge. Measure down to the center front neck seam, excluding the rib.",
+          "baseMIn": 3.75,
+          "gradeIn": 0.125,
+          "tolIn": 0.125,
+          "baseMCm": 9.5,
+          "gradeCm": 0.3,
+          "tolCm": 0.3,
+          "gradedIn": {
+            "XS": 3.5,
+            "S": 3.625,
+            "M": 3.75,
+            "L": 3.875,
+            "XL": 4,
+            "XXL": 4.125
+          },
+          "gradedCm": {
+            "XS": 8.9,
+            "S": 9.2,
+            "M": 9.5,
+            "L": 9.8,
+            "XL": 10.2,
+            "XXL": 10.5
+          }
+        },
+        {
+          "code": "H",
+          "name": "Hem width, flat",
+          "key": "hem",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Measure straight across the bottom edge from side seam to side seam. Keep the hem flat.",
+          "baseMIn": 22.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 57.2,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 20.5,
+            "S": 21.5,
+            "M": 22.5,
+            "L": 23.5,
+            "XL": 24.5,
+            "XXL": 25.5
+          },
+          "gradedCm": {
+            "XS": 52.1,
+            "S": 54.6,
+            "M": 57.2,
+            "L": 59.7,
+            "XL": 62.2,
+            "XXL": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoodie",
+      "name": "Heavyweight Pullover Hoodie",
+      "styleCode": "TP-HD-480",
+      "fabricClass": "knit",
+      "defaultFabric": "480 GSM 80/20 cotton/poly brushed fleece",
+      "defaultSeamSpec": "ISO 514 at side seams and rib joins. ISO 406 at the hood opening.",
+      "washCondition": "Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.",
+      "poms": [
+        {
+          "code": "A",
+          "name": "Chest width, 1\" below armhole",
+          "key": "chest",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.",
+          "baseMIn": 23.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 59.7,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 21.5,
+            "S": 22.5,
+            "M": 23.5,
+            "L": 24.5,
+            "XL": 25.5,
+            "XXL": 26.5
+          },
+          "gradedCm": {
+            "XS": 54.6,
+            "S": 57.2,
+            "M": 59.7,
+            "L": 62.2,
+            "XL": 64.8,
+            "XXL": 67.3
+          }
+        },
+        {
+          "code": "B",
+          "name": "Body length from HPS",
+          "key": "length",
+          "zone": "length",
+          "view": "front",
+          "measureMethod": "Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.",
+          "baseMIn": 28,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 71.1,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 26,
+            "S": 27,
+            "M": 28,
+            "L": 29,
+            "XL": 30,
+            "XXL": 31
+          },
+          "gradedCm": {
+            "XS": 66,
+            "S": 68.6,
+            "M": 71.1,
+            "L": 73.7,
+            "XL": 76.2,
+            "XXL": 78.7
+          }
+        },
+        {
+          "code": "C",
+          "name": "Sleeve length from shoulder point",
+          "key": "sleeve",
+          "zone": "sleeve",
+          "view": "front",
+          "measureMethod": "Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.",
+          "baseMIn": 23.5,
+          "gradeIn": 0.5,
+          "tolIn": 0.5,
+          "baseMCm": 59.7,
+          "gradeCm": 1.3,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 22.5,
+            "S": 23,
+            "M": 23.5,
+            "L": 24,
+            "XL": 24.5,
+            "XXL": 25
+          },
+          "gradedCm": {
+            "XS": 57.2,
+            "S": 58.4,
+            "M": 59.7,
+            "L": 61,
+            "XL": 62.2,
+            "XXL": 63.5
+          }
+        },
+        {
+          "code": "D",
+          "name": "Hem width, relaxed",
+          "key": "hem",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Let the rib recover. Measure straight across the bottom edge from side to side without tension.",
+          "baseMIn": 20.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 52.1,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 18.5,
+            "S": 19.5,
+            "M": 20.5,
+            "L": 21.5,
+            "XL": 22.5,
+            "XXL": 23.5
+          },
+          "gradedCm": {
+            "XS": 47,
+            "S": 49.5,
+            "M": 52.1,
+            "L": 54.6,
+            "XL": 57.2,
+            "XXL": 59.7
+          }
+        },
+        {
+          "code": "E",
+          "name": "Shoulder width, point to point",
+          "key": "shoulder",
+          "zone": "shoulder",
+          "view": "back",
+          "measureMethod": "Measure straight across the back between the left and right shoulder and armhole seam intersections.",
+          "baseMIn": 23,
+          "gradeIn": 1,
+          "tolIn": 0.375,
+          "baseMCm": 58.4,
+          "gradeCm": 2.5,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 21,
+            "S": 22,
+            "M": 23,
+            "L": 24,
+            "XL": 25,
+            "XXL": 26
+          },
+          "gradedCm": {
+            "XS": 53.3,
+            "S": 55.9,
+            "M": 58.4,
+            "L": 61,
+            "XL": 63.5,
+            "XXL": 66
+          }
+        },
+        {
+          "code": "F",
+          "name": "Hood height from neck seam",
+          "key": "hood",
+          "zone": "opening_minor",
+          "view": "back",
+          "measureMethod": "Fold the hood at center back and lay it flat. Measure straight from the center back neck seam to the crown.",
+          "baseMIn": 14,
+          "gradeIn": 0.25,
+          "tolIn": 0.25,
+          "baseMCm": 35.6,
+          "gradeCm": 0.6,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 13.5,
+            "S": 13.75,
+            "M": 14,
+            "L": 14.25,
+            "XL": 14.5,
+            "XXL": 14.75
+          },
+          "gradedCm": {
+            "XS": 34.3,
+            "S": 34.9,
+            "M": 35.6,
+            "L": 36.2,
+            "XL": 36.8,
+            "XXL": 37.5
+          }
+        },
+        {
+          "code": "G",
+          "name": "Cuff opening width, relaxed",
+          "key": "cuff",
+          "zone": "rib_trim",
+          "view": "front",
+          "measureMethod": "Lay the cuff flat without stretching and measure across the finished opening from fold to fold.",
+          "baseMIn": 3.75,
+          "gradeIn": 0.25,
+          "tolIn": 0.125,
+          "baseMCm": 9.5,
+          "gradeCm": 0.6,
+          "tolCm": 0.3,
+          "gradedIn": {
+            "XS": 3.25,
+            "S": 3.5,
+            "M": 3.75,
+            "L": 4,
+            "XL": 4.25,
+            "XXL": 4.5
+          },
+          "gradedCm": {
+            "XS": 8.3,
+            "S": 8.9,
+            "M": 9.5,
+            "L": 10.2,
+            "XL": 10.8,
+            "XXL": 11.4
+          }
+        },
+        {
+          "code": "H",
+          "name": "Hem rib height",
+          "key": "rib",
+          "zone": "rib_trim",
+          "view": "front",
+          "measureMethod": "At center front, measure perpendicular to the rib attachment seam down to the finished fold.",
+          "baseMIn": 2.75,
+          "gradeIn": 0,
+          "tolIn": 0.125,
+          "baseMCm": 7,
+          "gradeCm": 0,
+          "tolCm": 0.3,
+          "gradedIn": {
+            "XS": 2.75,
+            "S": 2.75,
+            "M": 2.75,
+            "L": 2.75,
+            "XL": 2.75,
+            "XXL": 2.75
+          },
+          "gradedCm": {
+            "XS": 7,
+            "S": 7,
+            "M": 7,
+            "L": 7,
+            "XL": 7,
+            "XXL": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "crewneck",
+      "name": "Heavyweight Crewneck Sweatshirt",
+      "styleCode": "TP-CR-420",
+      "fabricClass": "knit",
+      "defaultFabric": "420 GSM 100% cotton loopback French terry",
+      "defaultSeamSpec": "ISO 514 at side seams and rib joins. ISO 406 at neck seam topstitching.",
+      "washCondition": "Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.",
+      "poms": [
+        {
+          "code": "A",
+          "name": "Chest width, 1\" below armhole",
+          "key": "chest",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Mark 1\" below each underarm seam. Measure straight across the front, edge to edge.",
+          "baseMIn": 23,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 58.4,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 21,
+            "S": 22,
+            "M": 23,
+            "L": 24,
+            "XL": 25,
+            "XXL": 26
+          },
+          "gradedCm": {
+            "XS": 53.3,
+            "S": 55.9,
+            "M": 58.4,
+            "L": 61,
+            "XL": 63.5,
+            "XXL": 66
+          }
+        },
+        {
+          "code": "B",
+          "name": "Body length from HPS",
+          "key": "length",
+          "zone": "length",
+          "view": "front",
+          "measureMethod": "Start at the high point shoulder (HPS) where the neck seam meets the shoulder seam. Measure parallel to center front to the bottom edge, including any rib.",
+          "baseMIn": 27.5,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 69.9,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 25.5,
+            "S": 26.5,
+            "M": 27.5,
+            "L": 28.5,
+            "XL": 29.5,
+            "XXL": 30.5
+          },
+          "gradedCm": {
+            "XS": 64.8,
+            "S": 67.3,
+            "M": 69.9,
+            "L": 72.4,
+            "XL": 74.9,
+            "XXL": 77.5
+          }
+        },
+        {
+          "code": "C",
+          "name": "Sleeve length from shoulder point",
+          "key": "sleeve",
+          "zone": "sleeve",
+          "view": "front",
+          "measureMethod": "Measure from the shoulder and sleeve seam intersection along the outer fold to the finished sleeve edge, including any cuff.",
+          "baseMIn": 23.25,
+          "gradeIn": 0.5,
+          "tolIn": 0.5,
+          "baseMCm": 59.1,
+          "gradeCm": 1.3,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 22.25,
+            "S": 22.75,
+            "M": 23.25,
+            "L": 23.75,
+            "XL": 24.25,
+            "XXL": 24.75
+          },
+          "gradedCm": {
+            "XS": 56.5,
+            "S": 57.8,
+            "M": 59.1,
+            "L": 60.3,
+            "XL": 61.6,
+            "XXL": 62.9
+          }
+        },
+        {
+          "code": "D",
+          "name": "Hem width, relaxed",
+          "key": "hem",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Let the rib recover. Measure straight across the bottom edge from side to side without tension.",
+          "baseMIn": 19.75,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 50.2,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 17.75,
+            "S": 18.75,
+            "M": 19.75,
+            "L": 20.75,
+            "XL": 21.75,
+            "XXL": 22.75
+          },
+          "gradedCm": {
+            "XS": 45.1,
+            "S": 47.6,
+            "M": 50.2,
+            "L": 52.7,
+            "XL": 55.2,
+            "XXL": 57.8
+          }
+        },
+        {
+          "code": "E",
+          "name": "Shoulder width, point to point",
+          "key": "shoulder",
+          "zone": "shoulder",
+          "view": "back",
+          "measureMethod": "Measure straight across the back between the left and right shoulder and armhole seam intersections.",
+          "baseMIn": 22,
+          "gradeIn": 1,
+          "tolIn": 0.375,
+          "baseMCm": 55.9,
+          "gradeCm": 2.5,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 20,
+            "S": 21,
+            "M": 22,
+            "L": 23,
+            "XL": 24,
+            "XXL": 25
+          },
+          "gradedCm": {
+            "XS": 50.8,
+            "S": 53.3,
+            "M": 55.9,
+            "L": 58.4,
+            "XL": 61,
+            "XXL": 63.5
+          }
+        },
+        {
+          "code": "F",
+          "name": "Neck width, seam to seam",
+          "key": "neck",
+          "zone": "opening_minor",
+          "view": "front",
+          "measureMethod": "Measure straight between the neck seam intersections at the shoulders. Exclude the rib width.",
+          "baseMIn": 7.75,
+          "gradeIn": 0.25,
+          "tolIn": 0.25,
+          "baseMCm": 19.7,
+          "gradeCm": 0.6,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 7.25,
+            "S": 7.5,
+            "M": 7.75,
+            "L": 8,
+            "XL": 8.25,
+            "XXL": 8.5
+          },
+          "gradedCm": {
+            "XS": 18.4,
+            "S": 19.1,
+            "M": 19.7,
+            "L": 20.3,
+            "XL": 21,
+            "XXL": 21.6
+          }
+        },
+        {
+          "code": "G",
+          "name": "Cuff opening width, relaxed",
+          "key": "cuff",
+          "zone": "rib_trim",
+          "view": "front",
+          "measureMethod": "Lay the cuff flat without stretching and measure across the finished opening from fold to fold.",
+          "baseMIn": 3.625,
+          "gradeIn": 0.25,
+          "tolIn": 0.125,
+          "baseMCm": 9.2,
+          "gradeCm": 0.6,
+          "tolCm": 0.3,
+          "gradedIn": {
+            "XS": 3.125,
+            "S": 3.375,
+            "M": 3.625,
+            "L": 3.875,
+            "XL": 4.125,
+            "XXL": 4.375
+          },
+          "gradedCm": {
+            "XS": 7.9,
+            "S": 8.6,
+            "M": 9.2,
+            "L": 9.8,
+            "XL": 10.5,
+            "XXL": 11.1
+          }
+        },
+        {
+          "code": "H",
+          "name": "Collar & hem rib height",
+          "key": "rib",
+          "zone": "rib_trim",
+          "view": "front",
+          "measureMethod": "Measure each rib separately at center front, from the attachment seam to the folded edge. Confirm both depths on the fit sample.",
+          "baseMIn": 2.5,
+          "gradeIn": 0,
+          "tolIn": 0.125,
+          "baseMCm": 6.4,
+          "gradeCm": 0,
+          "tolCm": 0.3,
+          "gradedIn": {
+            "XS": 2.5,
+            "S": 2.5,
+            "M": 2.5,
+            "L": 2.5,
+            "XL": 2.5,
+            "XXL": 2.5
+          },
+          "gradedCm": {
+            "XS": 6.4,
+            "S": 6.4,
+            "M": 6.4,
+            "L": 6.4,
+            "XL": 6.4,
+            "XXL": 6.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "woven-trouser",
+      "name": "Woven Utility Trouser",
+      "styleCode": "TP-UT-390",
+      "fabricClass": "woven",
+      "defaultFabric": "11.5 oz / 390 GSM 100% cotton twill",
+      "defaultSeamSpec": "ISO 301 at panels and pockets. Two rows of ISO 401 at flat-felled inseams.",
+      "washCondition": "Measure flat and relaxed after one wash and dry cycle per the proposed care label. Record cycle settings and allow 24 hours of flat recovery.",
+      "poms": [
+        {
+          "code": "A",
+          "name": "Waist width, aligned and flat",
+          "key": "waist",
+          "zone": "waist_hip",
+          "view": "front",
+          "measureMethod": "Close the fly, align the front and back waistband edges and measure straight across the top edge.",
+          "baseMIn": 16,
+          "gradeIn": 1,
+          "tolIn": 0.375,
+          "baseMCm": 40.6,
+          "gradeCm": 2.5,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 14,
+            "S": 15,
+            "M": 16,
+            "L": 17,
+            "XL": 18,
+            "XXL": 19
+          },
+          "gradedCm": {
+            "XS": 35.6,
+            "S": 38.1,
+            "M": 40.6,
+            "L": 43.2,
+            "XL": 45.7,
+            "XXL": 48.3
+          }
+        },
+        {
+          "code": "B",
+          "name": "Low hip width, 8\" below waist",
+          "key": "hip",
+          "zone": "waist_hip",
+          "view": "front",
+          "measureMethod": "Mark 8\" down from the top of the waistband at center front. Measure horizontally across both legs, edge to edge.",
+          "baseMIn": 21,
+          "gradeIn": 1,
+          "tolIn": 0.5,
+          "baseMCm": 53.3,
+          "gradeCm": 2.5,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 19,
+            "S": 20,
+            "M": 21,
+            "L": 22,
+            "XL": 23,
+            "XXL": 24
+          },
+          "gradedCm": {
+            "XS": 48.3,
+            "S": 50.8,
+            "M": 53.3,
+            "L": 55.9,
+            "XL": 58.4,
+            "XXL": 61
+          }
+        },
+        {
+          "code": "C",
+          "name": "Front rise incl. waistband",
+          "key": "frontRise",
+          "zone": "rise_crotch",
+          "view": "front",
+          "measureMethod": "Follow the center front seam from the crotch junction to the top of the waistband with a flexible tape.",
+          "baseMIn": 11.25,
+          "gradeIn": 0.375,
+          "tolIn": 0.25,
+          "baseMCm": 28.6,
+          "gradeCm": 1,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 10.5,
+            "S": 10.875,
+            "M": 11.25,
+            "L": 11.625,
+            "XL": 12,
+            "XXL": 12.375
+          },
+          "gradedCm": {
+            "XS": 26.7,
+            "S": 27.6,
+            "M": 28.6,
+            "L": 29.5,
+            "XL": 30.5,
+            "XXL": 31.4
+          }
+        },
+        {
+          "code": "D",
+          "name": "Back rise incl. waistband",
+          "key": "backRise",
+          "zone": "rise_crotch",
+          "view": "back",
+          "measureMethod": "Follow the center back seam from the crotch junction over the seat curve to the top of the waistband.",
+          "baseMIn": 15.25,
+          "gradeIn": 0.5,
+          "tolIn": 0.25,
+          "baseMCm": 38.7,
+          "gradeCm": 1.3,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 14.25,
+            "S": 14.75,
+            "M": 15.25,
+            "L": 15.75,
+            "XL": 16.25,
+            "XXL": 16.75
+          },
+          "gradedCm": {
+            "XS": 36.2,
+            "S": 37.5,
+            "M": 38.7,
+            "L": 40,
+            "XL": 41.3,
+            "XXL": 42.5
+          }
+        },
+        {
+          "code": "E",
+          "name": "Thigh width, 1\" below crotch",
+          "key": "thigh",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Mark 1\" down the inseam. Measure across one leg perpendicular to the grainline, from inseam to outseam.",
+          "baseMIn": 12.75,
+          "gradeIn": 0.5,
+          "tolIn": 0.375,
+          "baseMCm": 32.4,
+          "gradeCm": 1.3,
+          "tolCm": 1,
+          "gradedIn": {
+            "XS": 11.75,
+            "S": 12.25,
+            "M": 12.75,
+            "L": 13.25,
+            "XL": 13.75,
+            "XXL": 14.25
+          },
+          "gradedCm": {
+            "XS": 29.8,
+            "S": 31.1,
+            "M": 32.4,
+            "L": 33.7,
+            "XL": 34.9,
+            "XXL": 36.2
+          }
+        },
+        {
+          "code": "F",
+          "name": "Knee width, 13\" below crotch",
+          "key": "knee",
+          "zone": "major_body",
+          "view": "front",
+          "measureMethod": "Mark 13\" down the inseam. Measure straight across one leg perpendicular to the grainline.",
+          "baseMIn": 9.25,
+          "gradeIn": 0.375,
+          "tolIn": 0.25,
+          "baseMCm": 23.5,
+          "gradeCm": 1,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 8.5,
+            "S": 8.875,
+            "M": 9.25,
+            "L": 9.625,
+            "XL": 10,
+            "XXL": 10.375
+          },
+          "gradedCm": {
+            "XS": 21.6,
+            "S": 22.5,
+            "M": 23.5,
+            "L": 24.4,
+            "XL": 25.4,
+            "XXL": 26.4
+          }
+        },
+        {
+          "code": "G",
+          "name": "Leg opening width, flat",
+          "key": "legOpening",
+          "zone": "opening_minor",
+          "view": "front",
+          "measureMethod": "Flatten one leg opening and measure across the finished hem from inside edge to outside edge.",
+          "baseMIn": 8.25,
+          "gradeIn": 0.25,
+          "tolIn": 0.25,
+          "baseMCm": 21,
+          "gradeCm": 0.6,
+          "tolCm": 0.6,
+          "gradedIn": {
+            "XS": 7.75,
+            "S": 8,
+            "M": 8.25,
+            "L": 8.5,
+            "XL": 8.75,
+            "XXL": 9
+          },
+          "gradedCm": {
+            "XS": 19.7,
+            "S": 20.3,
+            "M": 21,
+            "L": 21.6,
+            "XL": 22.2,
+            "XXL": 22.9
+          }
+        },
+        {
+          "code": "H",
+          "name": "Inseam length, crotch to hem",
+          "key": "inseam",
+          "zone": "inseam",
+          "view": "front",
+          "measureMethod": "Run the tape along the inseam from the crotch junction to the finished bottom edge. Check both legs.",
+          "baseMIn": 31,
+          "gradeIn": 0,
+          "tolIn": 0.5,
+          "baseMCm": 78.7,
+          "gradeCm": 0,
+          "tolCm": 1.3,
+          "gradedIn": {
+            "XS": 31,
+            "S": 31,
+            "M": 31,
+            "L": 31,
+            "XL": 31,
+            "XXL": 31
+          },
+          "gradedCm": {
+            "XS": 78.7,
+            "S": 78.7,
+            "M": 78.7,
+            "L": 78.7,
+            "XL": 78.7,
+            "XXL": 78.7
+          }
+        }
+      ]
+    }
+  ]
+}
